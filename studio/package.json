@@ -1,0 +1,28 @@
+{
+  "name": "studio",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "sanity dev",
+    "build": "sanity build",
+    "deploy": "sanity deploy",
+    "typecheck": "tsc --noEmit",
+    "typegen": "sanity schema extract --path schema.json --enforce-required-fields --force && sanity typegen generate",
+    "cors": "sanity cors add http://localhost:3000 --credentials",
+    "seed": "sanity dataset import seed/sample-content.ndjson --dataset production --missing",
+    "setup": "npm run seed && npm run cors"
+  },
+  "dependencies": {
+    "@sanity/icons": "^5.4.1",
+    "@sanity/vision": "^7.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sanity": "^7.1.0",
+    "styled-components": "^6.7.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  }
+}
