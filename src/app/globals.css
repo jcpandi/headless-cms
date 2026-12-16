@@ -1,0 +1,96 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/archivo/wdth.css';
+
+@theme {
+  --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
+
+  /* Sign paint */
+  --color-plum: #4a1237;
+  --color-plum-deep: #360b28;
+  --color-rider: #ffc93c;
+  /* Outdoors */
+  --color-mist: #e8f0e4;
+  --color-lawn: #2f6b3c;
+  --color-asphalt: #3b3a40;
+  /* Text */
+  --color-ink: #24121d;
+  --color-ink-soft: #5d4a56;
+
+  --text-sign: clamp(1.9rem, 1.35rem + 2vw, 2.9rem);
+  --text-heading: clamp(2rem, 1.3rem + 2.6vw, 3.4rem);
+  --text-street: clamp(1.75rem, 1.1rem + 2.4vw, 3rem);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  body {
+    background: #fff;
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  button,
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-lawn);
+    outline-offset: 3px;
+  }
+  .on-paint :focus-visible {
+    outline-color: var(--color-rider);
+  }
+}
+
+@utility wrap {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+
+@utility lettering {
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+}
+
+@utility link {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 3px;
+  }
+}
+
+/* Painted white timber for the hero post and arm */
+@utility timber {
+  background: linear-gradient(90deg, #fff 0 62%, #dfe3e0 62% 100%);
+  box-shadow: 0 0 0 1px rgb(36 18 29 / 0.12);
+}
+@utility timber-arm {
+  background: linear-gradient(180deg, #fff 0 60%, #dfe3e0 60% 100%);
+  box-shadow: 0 0 0 1px rgb(36 18 29 / 0.12);
+}
+
+/* Centre line of the road in the "how it works" section */
+@utility road-line {
+  background: repeating-linear-gradient(90deg, var(--color-rider) 0 3rem, transparent 3rem 5rem);
+}
